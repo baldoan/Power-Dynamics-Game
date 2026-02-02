@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Funding Round - Corporate Power Simulation</title>
+    <link rel="stylesheet" href="game-styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Left Sidebar: Week Counter & Locations -->
+        <div class="sidebar-left">
+            <div class="week-display">
+                <h2>Week</h2>
+                <div class="turn"><span id="current-turn">1</span>/14</div>
+            </div>
+            <div class="location-map">
+                <h3>Locations</h3>
+                <div id="location-list"></div>
+            </div>
+        </div>
+
+        <!-- Main Scene Area -->
+        <div class="main-scene">
+            <div class="scene-header">
+                <div class="scene-title" id="scene-title">Your Office</div>
+                <div class="scene-subtitle" id="scene-subtitle">Monday Morning, Week 1</div>
+            </div>
+            <div class="scene-visual">
+                <canvas id="scene-canvas"></canvas>
+                <div class="character-nameplate" id="character-plate" style="display: none;">
+                    <div class="character-name" id="char-name"></div>
+                    <div class="character-title" id="char-title"></div>
+                </div>
+            </div>
+            <div class="dialogue-box">
+                <div class="dialogue-text" id="dialogue-text"></div>
+                <div class="dialogue-choices" id="dialogue-choices"></div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Intel -->
+        <div class="sidebar-right">
+            <div class="intel-section">
+                <h3>Executive Team</h3>
+                <div id="exec-chart"></div>
+            </div>
+            <div class="intel-section">
+                <h3>Board Members</h3>
+                <div id="board-chart"></div>
+            </div>
+            <div class="intel-section">
+                <h3>Recent Messages</h3>
+                <div id="inbox"></div>
+            </div>
+            <div class="intel-section">
+                <h3>Notes</h3>
+                <div class="notes-area" id="notes"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="game-over-screen" id="game-over">
+        <div class="game-over-content">
+            <div class="game-over-title" id="game-over-title"></div>
+            <div class="game-over-text" id="game-over-text"></div>
+            <button class="restart-btn" onclick="location.reload()">Start Over</button>
+        </div>
+    </div>
+
+    <!-- Load game scripts in order -->
+    <script src="game-state.js"></script>
+    <script src="scene-renderer.js"></script>
+    <script src="dialogue-tree.js"></script>
+    <script src="game-engine.js"></script>
+</body>
+</html>
